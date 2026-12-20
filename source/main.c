@@ -43,16 +43,17 @@ void __libnx_initheap(void)
 void __appInit(void)
 {
     R_ASSERT(smInitialize());
-    R_ASSERT(fsInitialize());
-    R_ASSERT(fsdevMountSdmc());
-    R_ASSERT(timeInitialize());
-    R_ASSERT(hidInitialize());
-    R_ASSERT(hidsysInitialize());
     R_ASSERT(setsysInitialize());
     SetSysFirmwareVersion fw;
     if (R_SUCCEEDED(setsysGetFirmwareVersion(&fw)))
         hosversionSet(MAKEHOSVERSION(fw.major, fw.minor, fw.micro));
     setsysExit();
+
+    R_ASSERT(fsInitialize());
+    R_ASSERT(fsdevMountSdmc());
+    R_ASSERT(timeInitialize());
+    R_ASSERT(hidInitialize());
+    R_ASSERT(hidsysInitialize());
 
     static const SocketInitConfig socketInitConfig = {
         .tcp_tx_buf_size = 0x800,
